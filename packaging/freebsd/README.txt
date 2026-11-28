@@ -1,4 +1,4 @@
-FreeBSD port (skeleton, not yet tested on FreeBSD)
+FreeBSD port (skeleton; program tested on FreeBSD 15.1 amd64, port itself not yet)
 
 Steps on a FreeBSD machine:
  1. Set the tag vX.Y.Z (matching DISTVERSION in the port Makefile) in the GitHub repo

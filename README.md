@@ -9,7 +9,7 @@ Targets, in this order: MacBook (Terminal), Linux distributions, FreeBSD, then E
 |---|---|
 | Linux | built and tested |
 | macOS | built and tested on macOS Golden Gate 27.2 (Terminal, Apple Silicon), see COOKBOOK.md |
-| FreeBSD | plain C and POSIX only, not tested there yet |
+| FreeBSD | built and `make test` ok on FreeBSD 15.1-RELEASE (amd64), runs fine |
 | ESP32 | planned (1.1.0) |
 
 ## Getting started
@@ -38,7 +38,7 @@ macOS Terminal, font Menlo, `AUTOMENU_FRAME=lines`. The host name in the footer 
 |---|---|
 | Linux, macOS | `sudo make install` (to `/usr/local`) |
 | without admin rights | `make install PREFIX=$HOME/.local` |
-| FreeBSD | port or package, see `packaging/freebsd/README.txt` |
+| FreeBSD | `pkg install git`, then `make && make test && make install` as root (BSD make works), port: `packaging/freebsd/README.txt` |
 | macOS step by step | COOKBOOK.md, section 2 |
 
 Then put your menu at `~/.config/automenu/menu.mdf`, and `automenu` starts without arguments.
@@ -84,6 +84,7 @@ For the ESP32 only `terminal.c` will be replaced. Core and loader stay.
 | 0.9.0 | menu definition file `.mdf`, password lock per item, mouse, UTC clock, blackout | done, untested on FreeBSD |
 | 0.9.1 | start option `--kiosk` instead of a separate kiosk build | done |
 | 0.9.2 | English as the only language (screen texts, messages, documentation) | done |
+| 0.9.3 | build and tests checked on FreeBSD 15.1-RELEASE (amd64), install steps for FreeBSD | done |
 | 1.0.0 | after the FreeBSD test and a few days of daily use | open |
 | 1.1.0 | ESP32 adapter (serial console) | open |
 
