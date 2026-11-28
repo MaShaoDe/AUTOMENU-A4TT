@@ -85,6 +85,7 @@ For the ESP32 only `terminal.c` will be replaced. Core and loader stay.
 | 0.9.1 | start option `--kiosk` instead of a separate kiosk build | done |
 | 0.9.2 | English as the only language (screen texts, messages, documentation) | done |
 | 0.9.3 | build and tests checked on FreeBSD 15.1-RELEASE (amd64), install steps for FreeBSD | done |
+| 0.9.4 | FreeBSD port: fetch, build, check-plist and package tested on FreeBSD 15.1 amd64 | done |
 | 1.0.0 | after the FreeBSD test and a few days of daily use | open |
 | 1.1.0 | ESP32 adapter (serial console) | open |
 
