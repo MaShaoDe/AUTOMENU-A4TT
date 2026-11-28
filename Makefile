@@ -10,7 +10,7 @@
 #   sudo make install                    to /usr/local
 #   make install PREFIX=$HOME/.local     without admin rights
 
-VERSION    = 0.9.3
+VERSION    = 0.9.4
 PREFIX    ?= /usr/local
 SYSCONFDIR?= $(PREFIX)/etc
 DESTDIR   ?=
