@@ -1,9 +1,9 @@
 PORTNAME=	automenu
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.9.4
+DISTVERSION=	0.9.5
 CATEGORIES=	misc
 
-MAINTAINER=	CHANGEME@FreeBSD.org
+MAINTAINER=	ferienBSD@sauder.ch
 COMMENT=	Text menu in the style of 1980s Auto-Menu systems
 WWW=		https://github.com/MaShaoDe/AUTOMENU-A4TT
 
