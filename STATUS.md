@@ -2,7 +2,7 @@
 <!-- Copyright (c) 2026, FerienBSD aka Marcel Sauder -->
 # STATUS
 
-Stand: 2026-11-29, Version 0.9.6 (letzter Release-Tag: v0.9.5)
+Stand: 2026-11-29, Version 0.9.7 (letzter Release-Tag: v0.9.6)
 
 ## Was es ist
 Retro-Textmenü (CP/M / MS-DOS Stil) für macOS, Linux, FreeBSD. Später ESP32.
@@ -21,7 +21,7 @@ Menüs stehen in einer Textdatei (.mdf). Doku: README.md, COOKBOOK.md, man/autom
 - Namenscheck USPTO: keine aktiven Marken. Magee Enterprises nur als Würdigung
 
 ## Offen
-- Port: poudriere-Test, danach Einreichung bei FreeBSD (Vorschlag)
+- Port: poudriere-Test, danach Einreichung bei FreeBSD (pausiert)
 - man-Page mit mandoc prüfen
 - Vorschlag: 1.0.0 nach einigen Tagen Alltag
 - Vorschlag: ESP32-Adapter als 1.1.0 (nur terminal.c ersetzen)
