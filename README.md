@@ -88,6 +88,7 @@ For the ESP32 only `terminal.c` will be replaced. Core and loader stay.
 | 0.9.4 | FreeBSD port: fetch, build, check-plist and package tested on FreeBSD 15.1 amd64 | done |
 | 0.9.5 | FreeBSD port: MAINTAINER entered, portlint without real errors | done |
 | 0.9.6 | STATUS.md added | done |
+| 0.9.7 | STATUS.md updated | done |
 | 1.0.0 | after the FreeBSD test and a few days of daily use | open |
 | 1.1.0 | ESP32 adapter (serial console) | open |
 
