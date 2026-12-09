@@ -47,6 +47,7 @@
 #include "auth.h"
 #include "core.h"
 #include "loader.h"
+#include "saver.h"
 #include "version.h"
 
 /* Set by the Makefile (PREFIX/etc). */
@@ -185,11 +186,13 @@ static key_t_ mouse_event(int b, int x, int y, int release)
     return K_CLICK;
 }
 
+static int tick_ms = 1000;                 /* 50 while a screensaver animates */
+
 static key_t_ read_key(int *digit)
 {
     /* wait at most 1 second so the clock keeps running */
     struct pollfd w = { STDIN_FILENO, POLLIN, 0 };
-    int pr = poll(&w, 1, 1000);
+    int pr = poll(&w, 1, tick_ms);
     if (pr == 0) return K_TICK;
     if (pr < 0) return (errno == EINTR) ? K_NONE : K_EOF;
 
@@ -773,6 +776,7 @@ int main(int argc, char **argv)
     mouse_set(1);
 
     int need_render = 1, blacked = 0;
+    saver_t *sv = NULL;
     time_t last_act = time(NULL);
     for (;;) {
         if (need_render) { render(core); need_render = 0; }
@@ -782,11 +786,26 @@ int main(int argc, char **argv)
         if (k == K_EOF || k == K_QUIT) break;
 
         if (k == K_TICK) {                   /* update the clock, check the window size */
-            if (blacked) continue;
+            if (blacked) {
+                if (cfg.saver != SAVER_BLANK) {      /* animate the screensaver */
+                    int oc = cols, orows = rows;
+                    get_size();
+                    if (!sv || oc != cols || orows != rows) {
+                        saver_destroy(sv);
+                        sv = saver_create(rows, cols, cfg.saver == SAVER_MATRIX_H,
+                                          (unsigned)time(NULL) ^ (unsigned)getpid());
+                        if (sv) { size_t n; const char *f = saver_first(sv, &n); fwrite(f, 1, n, stdout); }
+                    }
+                    if (sv) { size_t n; const char *f = saver_step(sv, &n); fwrite(f, 1, n, stdout); }
+                    fflush(stdout);
+                }
+                continue;
+            }
             if (cfg.blackout_s > 0 && time(NULL) - last_act >= cfg.blackout_s) {
                 blacked = 1;                 /* blackout: black screen until the next input */
                 printf("\033[0m\033[40m\033[2J\033[H\033[?25l");
                 fflush(stdout);
+                if (cfg.saver != SAVER_BLANK) tick_ms = 50;
                 continue;
             }
             int oc = cols, orows = rows;
@@ -798,6 +817,9 @@ int main(int argc, char **argv)
         last_act = time(NULL);
         if (blacked) {                       /* first input only wakes up */
             blacked = 0;
+            tick_ms = 1000;
+            saver_destroy(sv);
+            sv = NULL;
             need_render = 1;
             continue;
         }
@@ -843,6 +865,7 @@ int main(int argc, char **argv)
         if (core_should_exit(core)) break;
     }
 
+    saver_destroy(sv);
     printf("\033[0m\033[2J\033[H");
     restore_terminal();
     core_destroy(core);

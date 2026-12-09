@@ -172,6 +172,17 @@ Defines a password (create the hash with
 .Fl \-hash ) .
 .It Cm set blackout Ar seconds
 Blank the screen after this time without input, 0 = off.
+.It Cm set saver Ar blank|matrix|matrix-h
+What runs during the blackout.
+.Cm blank
+is a black screen (default),
+.Cm matrix
+is the Matrix waterfall falling down,
+.Cm matrix-h
+runs from left to right.
+Any key ends it.
+Only has an effect together with
+.Cm set blackout .
 .It Cm set clock Ar utc|local
 Clock in UTC or local time.
 .It Cm set mouse Ar on|off

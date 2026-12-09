@@ -148,6 +148,7 @@ Windows line endings (CRLF) are no problem.
 All optional, best placed at the top of the file:
 
     set blackout 300      screen goes black after 300 seconds without input (0 = off, default)
+    set saver matrix      Matrix waterfall during the blackout (blank = default, matrix-h = sideways)
     set clock utc         clock in UTC instead of local time (local = default)
     set mouse off         switch the mouse off (on = default)
 
@@ -283,7 +284,7 @@ Kiosk in Automenu means: Ctrl-C does not quit the program. The only way out is a
 | `help text without closing quotation mark` | The second `"` of a help text is missing |
 | `uses unknown password` | A `lock` has no matching `password` line |
 | `invalid password hash` | Hash not created with `automenu --hash`, or cut off while copying |
-| `unknown setting` | Typo in `set blackout`, `set clock`, `set mouse` |
+| `unknown setting` | Typo in `set blackout`, `set saver`, `set clock`, `set mouse` |
 | Mouse does not react | `set mouse off` in the file, or the terminal does not report mouse events |
 
 ## 6. Good habits

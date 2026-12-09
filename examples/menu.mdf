@@ -3,6 +3,7 @@
 
 # Settings (all optional, without a line the default applies)
 # set blackout 300      the screen goes black after 300 seconds without input
+# set saver matrix      Matrix waterfall during the blackout (blank, matrix, matrix-h)
 # set clock utc         clock in UTC instead of local time
 # set mouse off         switch the mouse off
 #
