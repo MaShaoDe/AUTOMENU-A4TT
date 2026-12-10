@@ -10,15 +10,15 @@
 #   sudo make install                    to /usr/local
 #   make install PREFIX=$HOME/.local     without admin rights
 
-VERSION    = 0.9.7
+VERSION    = 0.9.8
 PREFIX    ?= /usr/local
 SYSCONFDIR?= $(PREFIX)/etc
 DESTDIR   ?=
 CC        ?= cc
 CFLAGS    ?= -O2
 WARN       = -Wall -Wextra
-SRCS       = src/core.c src/loader.c src/auth.c src/terminal.c
-HDRS       = src/core.h src/loader.h src/auth.h src/menu.h src/version.h
+SRCS       = src/core.c src/loader.c src/auth.c src/saver.c src/terminal.c
+HDRS       = src/core.h src/loader.h src/auth.h src/saver.h src/menu.h src/version.h
 DEFS       = -DSYSCONFDIR=\"$(SYSCONFDIR)\"
 
 all: automenu
@@ -26,8 +26,8 @@ all: automenu
 automenu: $(SRCS) $(HDRS)
 	$(CC) $(CFLAGS) $(WARN) -Isrc $(DEFS) -o automenu $(SRCS)
 
-test: tests/test_all.c src/core.c src/loader.c src/auth.c $(HDRS)
-	$(CC) $(CFLAGS) $(WARN) -Isrc -o test_all tests/test_all.c src/core.c src/loader.c src/auth.c
+test: tests/test_all.c src/core.c src/loader.c src/auth.c src/saver.c $(HDRS)
+	$(CC) $(CFLAGS) $(WARN) -Isrc -o test_all tests/test_all.c src/core.c src/loader.c src/auth.c src/saver.c
 	./test_all
 	rm -f test_all
 

@@ -35,7 +35,7 @@ typedef struct {
     size_t count;
     password_t *pw;
     size_t pw_count;
-    int blackout_s, clock_utc, mouse;
+    int blackout_s, clock_utc, mouse, saver;
 } cfg_t;
 
 static char *dupstr(const char *s)
@@ -230,12 +230,17 @@ static int parse_set_line(cfg_t *cfg, char *p, const char *name, size_t ln)
     char *key = take_word(&p);
     char *val = take_word(&p);
     if (!key || !val || *skip_ws(p))
-        return fail(name, ln, "syntax: set <blackout|clock|mouse> <value>", NULL);
+        return fail(name, ln, "syntax: set <blackout|saver|clock|mouse> <value>", NULL);
     if (strcmp(key, "blackout") == 0) {
         char *e; long v = strtol(val, &e, 10);
         if (*e || v < 0 || v > 86400)
             return fail(name, ln, "blackout: seconds 0 to 86400 (0 = off)", NULL);
         cfg->blackout_s = (int)v;
+    } else if (strcmp(key, "saver") == 0) {
+        if (strcmp(val, "blank") == 0) cfg->saver = SAVER_BLANK;
+        else if (strcmp(val, "matrix") == 0) cfg->saver = SAVER_MATRIX;
+        else if (strcmp(val, "matrix-h") == 0) cfg->saver = SAVER_MATRIX_H;
+        else return fail(name, ln, "saver: blank, matrix or matrix-h", NULL);
     } else if (strcmp(key, "clock") == 0) {
         if (strcmp(val, "utc") == 0) cfg->clock_utc = 1;
         else if (strcmp(val, "local") == 0) cfg->clock_utc = 0;
@@ -330,6 +335,7 @@ int mdf_parse_text(const char *text, const char *name, mdf_t *out)
     out->passwords = cfg.pw;
     out->password_count = cfg.pw_count;
     out->blackout_s = cfg.blackout_s;
+    out->saver = cfg.saver;
     out->clock_utc = cfg.clock_utc;
     out->mouse = cfg.mouse;
     return 1;

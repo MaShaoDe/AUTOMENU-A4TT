@@ -57,6 +57,9 @@ typedef struct {
     const char *hash;   /* pbkdf2-sha256:ITER:SALTHEX:HASHHEX */
 } password_t;
 
+/* What is shown during the blackout */
+enum { SAVER_BLANK = 0, SAVER_MATRIX = 1, SAVER_MATRIX_H = 2 };
+
 /* A whole menu definition file (.mdf) */
 typedef struct {
     menu_t *menus;
@@ -64,6 +67,7 @@ typedef struct {
     password_t *passwords;
     size_t password_count;
     int blackout_s;   /* seconds of inactivity until blackout, 0 = off */
+    int saver;        /* what runs during the blackout: SAVER_* */
     int clock_utc;    /* 1 = clock in UTC */
     int mouse;        /* 1 = mouse on (default) */
 } mdf_t;

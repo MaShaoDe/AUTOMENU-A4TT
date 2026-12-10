@@ -29,6 +29,7 @@
 #include "core.h"
 #include "loader.h"
 #include "auth.h"
+#include "saver.h"
 
 static int failures = 0;
 #define CHECK(c) do { if (!(c)) { printf("FAILURE line %d: %s\n", __LINE__, #c); failures++; } } while (0)
@@ -185,12 +186,50 @@ static void test_lock(void)
     mdf_free(&d);
 }
 
+static void test_saver(void)
+{
+    mdf_t d = {0};
+    CHECK(mdf_parse_text("set saver matrix\nmenu a \"A\"\n item \"x\" exit\n", "s1", &d));
+    CHECK(d.saver == SAVER_MATRIX);
+    mdf_free(&d);
+    CHECK(mdf_parse_text("set saver matrix-h\nmenu a \"A\"\n item \"x\" exit\n", "s2", &d));
+    CHECK(d.saver == SAVER_MATRIX_H);
+    mdf_free(&d);
+    CHECK(mdf_parse_text("menu a \"A\"\n item \"x\" exit\n", "s3", &d));
+    CHECK(d.saver == SAVER_BLANK);                       /* default: as before */
+    mdf_free(&d);
+    CHECK(!mdf_parse_text("set saver nonsense\nmenu a \"A\"\n item \"x\" exit\n", "s4", &d));
+
+    CHECK(saver_create(1, 80, 0, 1) == NULL);            /* too small */
+    for (int horiz = 0; horiz < 2; horiz++) {
+        saver_t *s = saver_create(24, 80, horiz, 12345);
+        CHECK(s != NULL);
+        if (!s) continue;
+        size_t n;
+        CHECK(saver_first(s, &n) != NULL && n > 0);
+        size_t total = 0;
+        for (int i = 0; i < 400; i++) {                  /* 20 seconds of animation */
+            const char *f = saver_step(s, &n);
+            CHECK(n < 24 * 80 * 24 + 64);
+            total += n;
+            for (size_t j = 0; j < n; j++)               /* nothing but ESC, printable */
+                if ((unsigned char)f[j] != 27 && ((unsigned char)f[j] < 32 || (unsigned char)f[j] > 126)) {
+                    CHECK(0);
+                    break;
+                }
+        }
+        CHECK(total > 1000);                             /* something is drawn */
+        saver_destroy(s);
+    }
+}
+
 int main(void)
 {
     test_auth();
     test_lock();
     test_loader();
     test_core();
+    test_saver();
     if (failures) { printf("%d failures\n", failures); return 1; }
     printf("All tests ok\n");
     return 0;
